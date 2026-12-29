@@ -171,6 +171,12 @@ html.svc-open header{background:rgba(10,10,12,.9);backdrop-filter:blur(14px);-we
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.gc{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:rgba(21,21,26,.8);transition:transform .3s,border-color .3s}.gc:hover{transform:translateY(-4px);border-color:rgba(226,182,89,.55)}
 .gc .im{aspect-ratio:16/9;overflow:hidden;background:#111}.gc img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.gc:hover img{transform:scale(1.05)}
 .gc div.tx{padding:14px 16px 16px}.gc b{display:block;font:600 15px Sora,sans-serif;margin-bottom:4px}.gc small{display:block;font:400 12.5px/1.45 Inter,sans-serif;color:var(--mute)}.gc em{display:inline-block;margin-top:8px;padding:3px 9px;border-radius:999px;border:1px solid rgba(226,182,89,.4);font:600 10.5px Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-style:normal}
+/* demo de diseño */
+.dnm{margin:26px 0 -14px;display:flex;flex-direction:column;gap:2px}.dnm b{font:700 20px Sora,sans-serif}.dnm span{font:400 14px Inter,sans-serif;color:var(--mute)}.gc.act{border-color:var(--gold2);box-shadow:0 0 0 1px rgba(226,182,89,.4)}
+.gc{cursor:pointer}.gc .im{position:relative}.pv{position:absolute;right:10px;bottom:10px;z-index:2;padding:6px 12px;border-radius:999px;background:rgba(10,10,12,.85);border:1px solid rgba(226,182,89,.6);font:600 11px Sora,sans-serif;color:var(--gold);opacity:0;transform:translateY(6px);transition:.25s}.gc:hover .pv,.gc:focus-visible .pv{opacity:1;transform:none}.gc:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.dlg{position:fixed;inset:0;z-index:60;background:rgba(5,5,7,.88);backdrop-filter:blur(6px);display:grid;place-items:center;padding:94px 4vw 30px;overflow:auto}.dlg[hidden]{display:none}.dlg-in{width:min(1000px,100%);position:relative}
+.dlg-x{position:absolute;right:0;top:-52px}.dlg h4{font:700 clamp(22px,3vw,32px) Sora,sans-serif;margin:0 0 4px}.dlg p{color:var(--mute);margin-bottom:6px;font:400 15px Inter,sans-serif}.dlg .dm{margin-top:14px}
+.dlg .bw{width:70%}
 /* página de servicio */
 .svc{position:fixed;inset:0;z-index:45;padding-top:74px;background:radial-gradient(900px 520px at 80% -5%,rgba(201,156,61,.16),transparent 62%),var(--ink);overflow:auto;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .svc.on{opacity:1;visibility:visible}
@@ -370,13 +376,14 @@ html.svc-open header{background:rgba(10,10,12,.9);backdrop-filter:blur(14px);-we
     sp: '<div class="d-sp"><div class="sl"><div class="sr"><i></i>Cambios de textos, fotos y horarios</div><div class="sr"><i></i>Revisión de que todo cargue</div><div class="sr"><i></i>Cuidado técnico de la web</div><div class="sr"><i></i>Ajustes cuando los necesites</div></div><div class="sc2"><div class="bu a">Cambien el horario del sábado, por favor.</div><div class="bu b">Listo, ya está publicado.</div></div></div>',
     t24: '<div class="d-24"><div class="ck"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="#2c2a22" stroke-width="2"/>' + ticks + '<g class="hd"><line x1="100" y1="100" x2="100" y2="26" stroke="#e2b659" stroke-width="4" stroke-linecap="round"/></g><circle cx="100" cy="100" r="6" fill="#e2b659"/></svg><div class="bd gold">24/7</div></div><div class="cm"><small>Domingo · 23:40</small><div class="bu a">Hola, ¿pueden ayudarme con mi web?</div><div class="bu b">Claro, cuéntanos y lo vemos.</div><small>Siempre hay un canal abierto</small></div></div>'
   };
+  var fr = function (p, a) { return [1, 2, 3, 4].map(function (n) { return 'assets/' + p + n + (a ? '.jpg?v=2' : '.jpg'); }); };
   var G = [
-    ['assets/jhon-1.jpg?v=2', 'John RD Barber Studio', 'Barbería · web 3D con la barbería en escena', '3D'],
-    ['assets/dis-dr-lud.jpg', 'Dr. Lud', 'Ortodoncia e implantes · recorrido 3D por el consultorio', '3D'],
-    ['assets/dis-lud-3d.jpg', 'Lud Tacna · arcada 3D', 'Ortodoncia · dientes que se alinean al hacer scroll', '3D'],
-    ['assets/dis-lud-ladrillo.jpg', 'Ortodoncia Lud', 'Ortodoncia · portada con letras en relieve y muñeco 3D', 'Web'],
-    ['assets/dis-john-ladrillo.jpg', 'John RD · versión ladrillo', 'Barbería · portada con letras en relieve', 'Web'],
-    ['assets/dis-jime.jpg', 'Para Jime', 'Web de regalo con cuenta regresiva en tiempo real', 'Proyecto especial']
+    ['assets/jhon-1.jpg?v=2', 'John RD Barber Studio', 'Barbería · web 3D con la barbería en escena', '3D', fr('jhon-', 1), 'John RD Barber Studio · Tacna', ['Barbería en 3D', 'Reserva online', 'Se ve en celular']],
+    ['assets/dis-dr-lud.jpg', 'Dr. Lud', 'Ortodoncia e implantes · recorrido 3D por el consultorio', '3D', fr('a-drlud-'), 'Dr. Lud · Ortodoncia e implantes', ['Consultorio en 3D', 'Agenda de citas', 'Videos y ubicación']],
+    ['assets/dis-lud-3d.jpg', 'Lud Tacna · arcada 3D', 'Ortodoncia · dientes que se alinean al hacer scroll', '3D', fr('a-lud3d-'), 'Lud · Ortodoncia en Tacna', ['Dientes 3D', 'Se alinean al scroll', 'Reserva directa']],
+    ['assets/dis-lud-ladrillo.jpg', 'Ortodoncia Lud', 'Ortodoncia · portada con letras en relieve', '2D', fr('a-lud2d-'), 'Ortodoncia Lud · Tacna', ['Precios claros', 'Reserva por WhatsApp', 'Mapa de Tacna']],
+    ['assets/dis-john-ladrillo.jpg', 'John RD · versión ladrillo', 'Barbería · portada con letras en relieve', '2D', fr('a-john2d-'), 'John RD · Barber Studio', ['Servicios y precios', 'Aparta tu cita', 'Instagram integrado']],
+    ['assets/dis-jime.jpg', 'Para Jime', 'Web de regalo con cuenta regresiva en tiempo real', '2D · proyecto especial', fr('a-jime-'), 'Para Jime', ['Cuenta regresiva', 'Nuestra historia', 'Galería de fotos']]
   ];
   var S = [
     { id: 'web-3d', ic: 'web', n: 'Web 3D premium', d: 'Una web hecha a medida con escena 3D.', sub: 'Una web que se siente distinta desde el primer pantallazo.', l: 'Tu negocio no se parece a una plantilla, tu web tampoco. Armamos una página con una escena 3D que reacciona al mouse y al scroll, pensada para que quien te busca en Google entienda en segundos qué haces y te escriba.', T: 12, i: ['Diseño a medida con tu marca', 'Escena 3D interactiva (si el celular no la soporta, se ve igual de bien en versión simple)', 'Versión para celular y para computadora', 'Botón de WhatsApp en cada sección', 'Textos pensados para que Google entienda qué haces y dónde', 'Ayuda para publicarla en tu dominio'] },
@@ -408,12 +415,19 @@ html.svc-open header{background:rgba(10,10,12,.9);backdrop-filter:blur(14px);-we
   var bg = $('.burger'), mn = $('#mnav'), mob = function (on) { mn.classList.toggle('on', on); bg.setAttribute('aria-expanded', on); document.body.style.overflow = (on || cur) ? 'hidden' : ''; };
   bg.addEventListener('click', function () { mob(!mn.classList.contains('on')); });
 
+  var demoHTML = function (g) { return '<div class="d-web"><div class="bw"><div class="bb"><i></i><i></i><i></i><span>' + g[5] + '</span></div><div class="bs">' + g[4].map(function (u) { return '<img src="' + u + '" alt="">'; }).join('') + '</div></div><span class="chip c1">' + g[6][0] + '</span><span class="chip c2">' + g[6][1] + '</span><span class="chip c3">' + g[6][2] + '</span></div>'; };
+  var swapDemo = function (k) {
+    var g = G[k], st = $('.dst', sb); if (!st) return;
+    st.innerHTML = demoHTML(g); var dm = $('.dm', sb); dm.classList.remove('pz'); $('.dnm b', sb).textContent = g[1]; $('.dnm span', sb).textContent = g[2];
+    $$('.gc', sb).forEach(function (c) { c.classList.toggle('act', +c.getAttribute('data-g') === k); });
+    var y = dm.getBoundingClientRect().top - sv.getBoundingClientRect().top + sv.scrollTop - 96; sv.scrollTo({ top: y, behavior: 'smooth' });
+  };
   var sv = $('#svc'), sb = $('#svb'), cur = null, lastFocus = null;
   var render = function (s, k) {
     var nx = S[(k + 1) % S.length];
     sb.innerHTML = '<button class="back" data-back>← Volver</button><div class="num eyebrow">' + IC[s.ic] + '0' + (k + 1) + ' · Qué hacemos</div><h2 class="svt" id="svt">' + s.n + '</h2><p class="svs">' + s.sub + '</p><p class="svl">' + s.l + '</p>' +
-      '<div class="dm" style="--T:' + s.T + 's"><div class="dst">' + D[s.ic] + '</div><div class="dbar"><button class="dpp" aria-label="Pausar o reproducir la demostración"><svg class="ps" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg><svg class="pl" viewBox="0 0 12 12"><path d="M3 1l8 5-8 5z"/></svg></button><div class="dpr"><i></i></div><span>Demostración animada · ejemplo ilustrativo</span></div></div>' +
-      (s.id === 'web-3d' ? '<h3>Nuestros diseños</h3><div class="gal">' + G.map(function (g) { return '<div class="gc"><div class="im"><img loading="lazy" src="' + g[0] + '" alt="' + g[1] + '"></div><div class="tx"><b>' + g[1] + '</b><small>' + g[2] + '</small><em>' + g[3] + '</em></div></div>'; }).join('') + '</div>' : '') + '<h3>Qué incluye</h3><ul class="inc">' + s.i.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
+      (s.id === 'web-3d' ? '<p class="dnm"><b>' + G[0][1] + '</b><span>' + G[0][2] + '</span></p>' : '') + '<div class="dm" style="--T:' + s.T + 's"><div class="dst">' + (s.id === 'web-3d' ? demoHTML(G[0]) : D[s.ic]) + '</div><div class="dbar"><button class="dpp" aria-label="Pausar o reproducir la demostración"><svg class="ps" viewBox="0 0 12 12"><rect x="2" y="1" width="3" height="10"/><rect x="7" y="1" width="3" height="10"/></svg><svg class="pl" viewBox="0 0 12 12"><path d="M3 1l8 5-8 5z"/></svg></button><div class="dpr"><i></i></div><span>Demostración animada · ejemplo ilustrativo</span></div></div>' +
+      (s.id === 'web-3d' ? ['3D', '2D'].map(function (t) { return '<h3>' + (t === '3D' ? 'Nuestras webs 3D' : 'Nuestras webs 2D premium') + '</h3><div class="gal">' + G.filter(function (g) { return (g[3] === '3D') === (t === '3D'); }).map(function (g) { return '<div class="gc" role="button" tabindex="0" data-g="' + G.indexOf(g) + '"><div class="im"><span class="pv">▶ Ver en la demo</span><img loading="lazy" src="' + g[0] + '" alt="' + g[1] + '"></div><div class="tx"><b>' + g[1] + '</b><small>' + g[2] + '</small><em>' + g[3] + '</em></div></div>'; }).join('') + '</div>'; }).join('') : '') + '<h3>Qué incluye</h3><ul class="inc">' + s.i.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>' +
       '<div class="svc-cta"><a class="btn p" href="#contacto" data-go>Agendar una llamada</a><a class="btn g" href="#/que-hacemos/' + nx.id + '" data-svc="' + nx.id + '">Siguiente: ' + nx.n + ' →</a></div>' +
       '<h3>Todo lo que hacemos</h3><div class="oth">' + S.map(function (o) { return '<a href="#/que-hacemos/' + o.id + '" data-svc="' + o.id + '">' + o.n + '</a>'; }).join('') + '</div>';
     $('.dpp', sb).addEventListener('click', function () { $('.dm', sb).classList.toggle('pz'); });
@@ -434,6 +448,7 @@ html.svc-open header{background:rgba(10,10,12,.9);backdrop-filter:blur(14px);-we
   document.addEventListener('click', function (e) {
     var a = e.target.closest('[data-svc]');
     if (a) { e.preventDefault(); openSvc(a.getAttribute('data-svc'), cur ? 'r' : true); return; }
+    var gc = e.target.closest('.gc[data-g]'); if (gc) { swapDemo(+gc.getAttribute('data-g')); return; }
     if (e.target.closest('[data-back]')) { closeSvc(); return; }
     var g = e.target.closest('[data-go]') || (cur && e.target.closest('header a[href^="#"]'));
     if (g) {
@@ -443,7 +458,7 @@ html.svc-open header{background:rgba(10,10,12,.9);backdrop-filter:blur(14px);-we
     }
     if (!e.target.closest('.dd')) closeMenus();
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (cur) closeSvc(); else { closeMenus(); mob(false); } } });
+  document.addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.gc[data-g]')) { e.preventDefault(); swapDemo(+e.target.getAttribute('data-g')); return; } if (e.key === 'Escape') { if (cur) closeSvc(); else { closeMenus(); mob(false); } } });
   var route = function () { var m = location.hash.match(/^#\/que-hacemos\/([\w-]+)/); if (m) openSvc(m[1], false); else hideSvc(); };
   addEventListener('popstate', route); route();
 })();
