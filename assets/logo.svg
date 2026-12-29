@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -40 1120 320"><defs>
+<linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc9a"/><stop offset="0.55" stop-color="#c99c3d"/><stop offset="1" stop-color="#85591a"/></linearGradient>
+<linearGradient id="gr" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d4a645"/><stop offset="1" stop-color="#fff2cb"/></linearGradient>
+<clipPath id="cv"><rect x="-20" y="0" width="140" height="110"/></clipPath></defs><g transform="scale(0.95)"><g><circle cx="120" cy="120" r="106" fill="none" stroke="rgba(247,241,227,.4)" stroke-width="2.5"/><rect x="45" y="45" width="150" height="150" fill="none" stroke="rgba(247,241,227,.4)" stroke-width="2.5"/>
+<polygon points="45,45 85,45 118,111 118,191" fill="url(#gl)"/>
+<polygon points="195,45 155,45 122,111 122,191" fill="url(#gr)"/></g></g><g transform="translate(262,48) scale(1.1)"><g stroke="#f7f1e3" stroke-width="20" fill="none"><g transform="translate(0,0)" clip-path="url(#cv)"><path d="M10,-12 L45,118 L80,-12" /></g><g transform="translate(420,0)" clip-path="url(#cv)"><path d="M10,-12 L45,118 L80,-12" /></g>
+<path d="M124,0 V110"/><path d="M544,0 V110"/>
+<path d="M174,-28 V110"/><path d="M152,10 H196"/>
+<path d="M236,0 V110"/><path d="M236,52 Q236,10 282,10"/>
+<path d="M326,0 V68 A32,32 0 0 0 390,68 V0"/><path d="M390,0 V110"/>
+<circle cx="639" cy="55" r="45"/></g>
+<polygon points="124,-47 139,-32 124,-17 109,-32" fill="#e2b659"/><polygon points="544,-47 559,-32 544,-17 529,-32" fill="#e2b659"/></g></svg>
